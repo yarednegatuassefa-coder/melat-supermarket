@@ -1,0 +1,27 @@
+name: Review governance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: review-governance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  policy-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check policy files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s REVIEW.md
+          test -s .claude/skills/verify/SKILL.md
+          test -s .claude/skills/steward/SKILL.md
+          grep -qi human REVIEW.md
+          grep -qi rollback .claude/skills/steward/SKILL.md
