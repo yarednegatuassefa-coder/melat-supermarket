@@ -1,3 +1,5 @@
+Portfolio-wide governing standard: https://github.com/yarednegatuassefa-coder/home/blob/main/standards/agent-critical-thinking-and-verification.md. Apply this standard together with this repository's REVIEW.md and domain-specific safeguards.
+
 # Agent task brief
 
 Complete before substantial delegation. The requester owns the hypothesis and business intent; the agent may challenge it with evidence but must not silently replace it.
