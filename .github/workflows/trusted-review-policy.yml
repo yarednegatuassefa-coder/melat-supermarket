@@ -37,9 +37,7 @@ jobs:
             const trusted = await readPolicy(baseSha);
             if (trusted) core.info(`Using base-branch REVIEW.md at ${baseSha}`);
             else {
-              const candidate = await readPolicy(pr.head.sha);
-              if (!candidate) core.setFailed('REVIEW.md missing on base and PR head.');
-              else core.warning(`Bootstrap PR: no established base policy exists. Candidate policy at ${pr.head.sha} requires explicit human scrutiny.`);
+              core.setFailed(`No trusted REVIEW.md exists on the base commit ${baseSha}. Bootstrap REVIEW.md in a separate human-reviewed PR before this governance PR can pass. Candidate-branch policy is never accepted as its own trust anchor.`);
             }
             const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
             if (files.some(f => f.filename === 'REVIEW.md')) core.warning('PR changes REVIEW.md; base policy remains authoritative for this review.');
