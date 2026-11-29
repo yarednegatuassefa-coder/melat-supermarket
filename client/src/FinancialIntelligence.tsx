@@ -4,7 +4,23 @@ type Month = { month: string; revenue: string; expenses: string; cost_of_goods_s
 type Recurring = { description: string; months_seen: number; average_monthly_amount: string; current_month_amount: string | null; previous_month_amount: string | null; last_recorded_month: string };
 type Overview = { generatedAt: string; currency: string; periodMonths: number; monthly: Month[]; recurringCosts: Recurring[]; supplierExposure: { open_invoices: number; outstanding_etb: string }; insights: { severity: "info" | "warning"; title: string; detail: string }[]; limitations: string[] };
 
-const money = (value: string | number) => new Intl.NumberFormat("en-ET", { style: "currency", currency: "ETB", maximumFractionDigits: 0 }).format(Number(value ?? 0));
+function toMinorUnits(value: string | number | null | undefined): bigint {
+  const match = String(value ?? "0").trim().match(/^(-?)(\\d+)(?:\\.(\\d+))?$/);
+  if (!match) return 0n;
+  const fraction = match[3] ?? "";
+  let minor = BigInt(match[2]) * 100n + BigInt((fraction + "00").slice(0, 2));
+  if ((fraction[2] ?? "0") >= "5") minor += 1n;
+  return match[1] === "-" ? -minor : minor;
+}
+
+function money(value: string | number): string {
+  const minor = toMinorUnits(value);
+  const sign = minor < 0n ? "-" : "";
+  const absolute = minor < 0n ? -minor : minor;
+  const whole = new Intl.NumberFormat("en-ET", { maximumFractionDigits: 0 }).format(absolute / 100n);
+  const fraction = (absolute % 100n).toString().padStart(2, "0");
+  return `ETB ${sign}${whole}.${fraction}`;
+}
 const monthLabel = (value: string) => new Date(value + "T12:00:00").toLocaleDateString("en", { month: "short", year: "2-digit" });
 
 async function api<T>(path: string): Promise<T> {
@@ -32,11 +48,11 @@ export default function FinancialIntelligence() {
   const totals = useMemo(() => {
     const rows = data?.monthly ?? [];
     return rows.reduce((sum, row) => ({
-      revenue: sum.revenue + Number(row.revenue),
-      expenses: sum.expenses + Number(row.expenses),
-      profit: sum.profit + Number(row.net_profit),
-      cash: sum.cash + Number(row.net_cash_movement)
-    }), { revenue: 0, expenses: 0, profit: 0, cash: 0 });
+      revenue: sum.revenue + toMinorUnits(row.revenue),
+      expenses: sum.expenses + toMinorUnits(row.expenses),
+      profit: sum.profit + toMinorUnits(row.net_profit),
+      cash: sum.cash + toMinorUnits(row.net_cash_movement)
+    }), { revenue: 0n, expenses: 0n, profit: 0n, cash: 0n });
   }, [data]);
   const maxRevenue = Math.max(1, ...(data?.monthly ?? []).map((row) => Number(row.revenue)));
 
@@ -50,9 +66,9 @@ export default function FinancialIntelligence() {
     {error && <div className="fi-error">{error}</div>}
     {!loading && !error && data && <>
       <div className="fi-kpis">
-        <article><span>RECORDED REVENUE</span><strong>{money(totals.revenue)}</strong><small>Across selected months</small></article>
-        <article><span>RECORDED EXPENSES</span><strong>{money(totals.expenses)}</strong><small>Posted P&L expense accounts</small></article>
-        <article><span>NET RESULT</span><strong className={totals.profit < 0 ? "negative" : ""}>{money(totals.profit)}</strong><small>Revenue less recorded expenses</small></article>
+        <article><span>RECORDED REVENUE</span><strong>{money((totals.revenue / 100n).toString() + "." + (totals.revenue % 100n).toString().padStart(2, "0"))}</strong><small>Across selected months</small></article>
+        <article><span>RECORDED EXPENSES</span><strong>{money((totals.expenses / 100n).toString() + "." + (totals.expenses % 100n).toString().padStart(2, "0"))}</strong><small>Posted P&L expense accounts</small></article>
+        <article><span>NET RESULT</span><strong className={totals.profit < 0 ? "negative" : ""}>{money((totals.profit / 100n).toString() + "." + (totals.profit % 100n).toString().padStart(2, "0"))}</strong><small>Revenue less recorded expenses</small></article>
         <article><span>SUPPLIER INVOICES</span><strong>{money(data.supplierExposure.outstanding_etb)}</strong><small>{data.supplierExposure.open_invoices} open / partly paid</small></article>
       </div>
       <section className="fi-panel">
