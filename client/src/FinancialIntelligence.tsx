@@ -13,6 +13,12 @@ function toMinorUnits(value: string | number | null | undefined): bigint {
   return match[1] === "-" ? -minor : minor;
 }
 
+function fromMinorUnits(value: bigint): string {
+  const sign = value < 0n ? "-" : "";
+  const absolute = value < 0n ? -value : value;
+  return sign + (absolute / 100n).toString() + "." + (absolute % 100n).toString().padStart(2, "0");
+}
+
 function money(value: string | number): string {
   const minor = toMinorUnits(value);
   const sign = minor < 0n ? "-" : "";
@@ -66,9 +72,9 @@ export default function FinancialIntelligence() {
     {error && <div className="fi-error">{error}</div>}
     {!loading && !error && data && <>
       <div className="fi-kpis">
-        <article><span>RECORDED REVENUE</span><strong>{money((totals.revenue / 100n).toString() + "." + (totals.revenue % 100n).toString().padStart(2, "0"))}</strong><small>Across selected months</small></article>
-        <article><span>RECORDED EXPENSES</span><strong>{money((totals.expenses / 100n).toString() + "." + (totals.expenses % 100n).toString().padStart(2, "0"))}</strong><small>Posted P&L expense accounts</small></article>
-        <article><span>NET RESULT</span><strong className={totals.profit < 0 ? "negative" : ""}>{money((totals.profit / 100n).toString() + "." + (totals.profit % 100n).toString().padStart(2, "0"))}</strong><small>Revenue less recorded expenses</small></article>
+        <article><span>RECORDED REVENUE</span><strong>{money(fromMinorUnits(totals.revenue))}</strong><small>Across selected months</small></article>
+        <article><span>RECORDED EXPENSES</span><strong>{money(fromMinorUnits(totals.expenses))}</strong><small>Posted P&L expense accounts</small></article>
+        <article><span>NET RESULT</span><strong className={totals.profit < 0 ? "negative" : ""}>{money(fromMinorUnits(totals.profit))}</strong><small>Revenue less recorded expenses</small></article>
         <article><span>SUPPLIER INVOICES</span><strong>{money(data.supplierExposure.outstanding_etb)}</strong><small>{data.supplierExposure.open_invoices} open / partly paid</small></article>
       </div>
       <section className="fi-panel">
