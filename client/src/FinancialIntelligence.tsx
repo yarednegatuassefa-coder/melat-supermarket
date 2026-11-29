@@ -5,7 +5,7 @@ type Recurring = { description: string; months_seen: number; average_monthly_amo
 type Overview = { generatedAt: string; currency: string; periodMonths: number; monthly: Month[]; recurringCosts: Recurring[]; supplierExposure: { open_invoices: number; outstanding_etb: string }; insights: { severity: "info" | "warning"; title: string; detail: string }[]; limitations: string[] };
 
 function toMinorUnits(value: string | number | null | undefined): bigint {
-  const match = String(value ?? "0").trim().match(/^(-?)(\\d+)(?:\\.(\\d+))?$/);
+  const match = String(value ?? "0").trim().match(/^(-?)(\d+)(?:\.(\d+))?$/);
   if (!match) return 0n;
   const fraction = match[3] ?? "";
   let minor = BigInt(match[2]) * 100n + BigInt((fraction + "00").slice(0, 2));
