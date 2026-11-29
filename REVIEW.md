@@ -1,3 +1,0 @@
-# Pull Request Review Policy — Melat Supermarket
-
-Blockers: money/stock corruption, unbalanced journals, duplicate posting, unauthorized cashier action, data loss, or credential exposure. Use exact decimal/minor-unit money, never binary floats. Posted journals balance. Purchase orders do not move stock; goods receipts move stock once. Pending CBE/mobile-money/card tenders are not settled cash. Preserve append-only stock/audit history and role boundaries. Review ETB rounding, split tender equality, WAC/FEFO, and offline conflicts using synthetic data. Human owns financial acceptance; never auto-merge or deploy.
