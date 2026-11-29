@@ -3,7 +3,7 @@ import type { Pool } from "pg";
 import { requireAuth, allowRoles } from "../security/sessions.js";
 
 function decimalToMinorUnits(value: string | number | null | undefined): bigint {
-  const match = String(value ?? "0").trim().match(/^(-?)(\\d+)(?:\\.(\\d+))?$/);
+  const match = String(value ?? "0").trim().match(/^(-?)(\d+)(?:\.(\d+))?$/);
   if (!match) throw new Error("Invalid database monetary value");
   const fraction = match[3] ?? "";
   let minor = BigInt(match[2]) * 100n + BigInt((fraction + "00").slice(0, 2));
