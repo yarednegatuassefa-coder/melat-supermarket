@@ -5,26 +5,26 @@ type Recurring = { description: string; months_seen: number; average_monthly_amo
 type Overview = { generatedAt: string; currency: string; periodMonths: number; monthly: Month[]; recurringCosts: Recurring[]; supplierExposure: { open_invoices: number; outstanding_etb: string }; insights: { severity: "info" | "warning"; title: string; detail: string }[]; limitations: string[] };
 
 function toMinorUnits(value: string | number | null | undefined): bigint {
-  const match = String(value ?? "0").trim().match(/^(-?)(\d+)(?:\.(\d+))?$/);
+  const normalized = String(value ?? "0").trim();
+  const match = normalized.match(/^(-?)(\\d+)(?:\\.(\\d{1,4}))?$/);
   if (!match) return 0n;
   const fraction = match[3] ?? "";
-  let minor = BigInt(match[2]) * 100n + BigInt((fraction + "00").slice(0, 2));
-  if ((fraction[2] ?? "0") >= "5") minor += 1n;
-  return match[1] === "-" ? -minor : minor;
+  const units = BigInt(match[2]) * 10_000n + BigInt(fraction.padEnd(4, "0"));
+  return match[1] === "-" ? -units : units;
 }
 
 function fromMinorUnits(value: bigint): string {
   const sign = value < 0n ? "-" : "";
   const absolute = value < 0n ? -value : value;
-  return sign + (absolute / 100n).toString() + "." + (absolute % 100n).toString().padStart(2, "0");
+  return sign + (absolute / 10_000n).toString() + "." + (absolute % 10_000n).toString().padStart(4, "0");
 }
 
 function money(value: string | number): string {
-  const minor = toMinorUnits(value);
-  const sign = minor < 0n ? "-" : "";
-  const absolute = minor < 0n ? -minor : minor;
-  const whole = new Intl.NumberFormat("en-ET", { maximumFractionDigits: 0 }).format(absolute / 100n);
-  const fraction = (absolute % 100n).toString().padStart(2, "0");
+  const units = toMinorUnits(value);
+  const sign = units < 0n ? "-" : "";
+  const absolute = units < 0n ? -units : units;
+  const whole = new Intl.NumberFormat("en-ET", { maximumFractionDigits: 0 }).format(absolute / 10_000n);
+  const fraction = (absolute % 10_000n).toString().padStart(4, "0");
   return `ETB ${sign}${whole}.${fraction}`;
 }
 const monthLabel = (value: string) => new Date(value + "T12:00:00").toLocaleDateString("en", { month: "short", year: "2-digit" });
