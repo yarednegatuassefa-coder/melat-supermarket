@@ -1,0 +1,32 @@
+name: Release Controls CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "chore/release-controls-ci"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melat-release-controls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Domain and database tests
+        run: npm test
+      - name: Architecture checks
+        run: npm run architecture:check
+      - name: Build server and client
+        run: npm run build
