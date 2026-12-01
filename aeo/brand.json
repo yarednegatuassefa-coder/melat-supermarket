@@ -1,0 +1,18 @@
+{
+  "brand": "Melat Supermarket",
+  "domain": "melat-supermarket.vercel.app",
+  "description": "Melat Supermarket is a single-store local-first retail, point-of-sale, inventory, purchasing, and accounting system for Addis Ababa, Ethiopia.",
+  "buyers": "Melat store owners, managers, cashiers, inventory clerks, and approved local operators",
+  "market": "Ethiopia",
+  "audiences": [
+    {
+      "title": "Store operators",
+      "blurb": "People evaluating a dependable single-store POS, inventory, purchasing, and accounting workflow."
+    },
+    {
+      "title": "Local shoppers",
+      "blurb": "Public visitors seeking approved store information, products, hours, and location details."
+    }
+  ],
+  "competitors": {}
+}

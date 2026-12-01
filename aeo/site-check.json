@@ -1,0 +1,124 @@
+{
+  "domain": "melat-supermarket.vercel.app",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://melat-supermarket.vercel.app/",
+    "raw_html_text_chars": 24,
+    "schema_types": [],
+    "canonical": null
+  },
+  "robots_txt": {
+    "status": 404,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/",
+      "/pricing"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 404,
+    "present": false,
+    "lines": 0
+  },
+  "pricing_page": {
+    "url": "https://melat-supermarket.vercel.app/pricing",
+    "status": 404,
+    "raw_html_text_chars": 0,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": [],
+    "fetch_errors": [],
+    "urls_counted": 0,
+    "urls_with_lastmod": 0,
+    "newest_lastmod": null,
+    "distinct_lastmod_dates": 0,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://melat-supermarket.vercel.app/",
+      "status": 200,
+      "text_chars": 24,
+      "canonical": null,
+      "noindex": true
+    },
+    {
+      "url": "https://melat-supermarket.vercel.app/pricing",
+      "status": 404,
+      "text_chars": 0,
+      "canonical": null,
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "Homepage raw HTML has only 24 characters of text. AI crawlers that don't run JavaScript see an almost empty page.",
+    "No JSON-LD schema on the homepage (Organization / SoftwareApplication).",
+    "No canonical tag on the homepage.",
+    "/pricing returned 404. If pricing lives elsewhere, rerun with --pricing <path>.",
+    "No sitemap found (checked robots.txt and /sitemap.xml).",
+    "https://melat-supermarket.vercel.app/ has a noindex tag, so search engines and AI search won't show it.",
+    "https://melat-supermarket.vercel.app/ has no canonical tag.",
+    "https://melat-supermarket.vercel.app/ has only 24 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://melat-supermarket.vercel.app/pricing returned 404."
+  ],
+  "could_not_fetch": []
+}
