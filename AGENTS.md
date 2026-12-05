@@ -96,3 +96,11 @@ These skills do not override this repository's domain, security, privacy, access
 
 ## Architecture quality
 Follow the portfolio [Architecture Quality Standard](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/architecture-quality.md) and [Portfolio Architecture Quality skill](https://github.com/yarednegatuassefa-coder/home/blob/main/skills/portfolio-architecture-quality/SKILL.md). Run `npm run architecture:check` for JavaScript/TypeScript changes. Review touched interfaces for leaked fields and shallow/pass-through modules; the static checker cannot decide those semantic questions. Structural fixes must explain the evidence, design decision, rejected alternative, compatibility impact and verification. Do not suppress findings with blanket exclusions or arbitrary allowlists. Use `deslop-please` only in actual Rust/Cargo repositories.
+
+
+## Portfolio agent operating system
+- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside Melat's accounting, inventory, payment, security and store-acceptance invariants.
+- Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read the authoritative business rules, acceptance plan and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
+- Convert repeated, corrected workflows into narrow skills. Keep evaluation fixtures synthetic and use a disposable PostgreSQL test database. Never expose supplier, employee, customer, payment or transaction-level records to external agents.
+- Use isolated branches/worktrees for independent tasks. AI has no authority to post journals, alter stock, settle tenders, approve purchases, issue refunds, run production migrations or deploy.
+- Record decisions, verification evidence, unresolved gaps and next actions in the repository's existing durable project records.
