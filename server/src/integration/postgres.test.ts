@@ -46,7 +46,7 @@ test("PostgreSQL schema migrations and integrity controls", {skip:!url}, async()
     const session=(await pool.query("INSERT INTO cash_sessions(session_number,cashier_id,opening_cash) VALUES($1,$2,100) RETURNING id",["ITCS-"+suffix,user])).rows[0].id;
     const receipt1=(await pool.query("INSERT INTO goods_receipts(receipt_number,supplier_id,status,received_by) VALUES($1,$2,'draft',$3) RETURNING id",["ITGR1-"+suffix,supplier,user])).rows[0].id;
     const receipt2=(await pool.query("INSERT INTO goods_receipts(receipt_number,supplier_id,status,received_by) VALUES($1,$2,'draft',$3) RETURNING id",["ITGR2-"+suffix,supplier,user])).rows[0].id;
-    await pool.query("INSERT INTO goods_receipt_lines(goods_receipt_id,product_id,quantity_received,unit_cost,expiry_date) VALUES($1,$2,10,10,'2026-12-01'),($3,$2,10,20,'2026-12-31')",[receipt1,product,receipt2]);
+    await pool.query("INSERT INTO goods_receipt_lines(goods_receipt_id,product_id,quantity_received,unit_cost,expiry_date) VALUES($1,$2,10,10,(CURRENT_DATE + INTERVAL '1 day')::date),($3,$2,10,20,(CURRENT_DATE + INTERVAL '30 days')::date)",[receipt1,product,receipt2]);
     await postGoodsReceipt(pool,{receiptId:receipt1,actorId:user,idempotencyKey:"it-receipt-1-"+suffix});
     await postGoodsReceipt(pool,{receiptId:receipt2,actorId:user,idempotencyKey:"it-receipt-2-"+suffix});
     const before=await pool.query("SELECT quantity_on_hand::text qty,weighted_average_cost::text wac FROM inventory_balances WHERE product_id=$1",[product]);
@@ -80,8 +80,9 @@ test("PostgreSQL schema migrations and integrity controls", {skip:!url}, async()
     assert.equal(Number(after.rows[0].reserved),0,"finalized sale must consume its stock reservation");
     const saleLines=await pool.query("SELECT unit_wac_snapshot::text wac FROM sale_lines WHERE sale_id=$1",[checkout.saleId]);
     assert.equal(Number(saleLines.rows[0].wac),15);
-    const allocation=await pool.query("SELECT b.id batch_id,b.expiry_date,a.quantity::text qty FROM sale_line_batch_allocations a JOIN inventory_batches b ON b.id=a.batch_id JOIN sale_lines l ON l.id=a.sale_line_id WHERE l.sale_id=$1",[checkout.saleId]);
-    assert.equal(allocation.rows.length,1);assert.equal(new Date(allocation.rows[0].expiry_date).toISOString().slice(0,10),"2026-12-01");
+    const allocation=await pool.query("SELECT b.id batch_id,b.expiry_date::text expiry_date,a.quantity::text qty FROM sale_line_batch_allocations a JOIN inventory_batches b ON b.id=a.batch_id JOIN sale_lines l ON l.id=a.sale_line_id WHERE l.sale_id=$1",[checkout.saleId]);
+    const expectedFefoDate=await pool.query("SELECT (CURRENT_DATE + 1)::text date");
+    assert.equal(allocation.rows.length,1);assert.equal(allocation.rows[0].expiry_date,expectedFefoDate.rows[0].date);
     const balanced=await pool.query("SELECT round(sum(l.debit-l.credit),4)::text difference FROM journal_lines l JOIN journal_entries e ON e.id=l.journal_entry_id WHERE e.source_type='sale' AND e.source_id=$1",[checkout.saleId]);
     assert.equal(Number(balanced.rows[0].difference),0,"posted sale journal must balance");
     const abandoned=await createSale(pool,{actorId:user,cashSessionId:session,idempotencyKey:"it-abandon-"+suffix,lines:[{productId:product,quantity:"1"}],payments:[{method:"cbe",amount:"20",providerReference:"IT-ABANDON-"+suffix}]});
