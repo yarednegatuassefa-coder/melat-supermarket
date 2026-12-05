@@ -99,7 +99,7 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 
 
 ## Portfolio agent operating system
-- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/feat/portfolio-agent-operating-system/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside Melat's accounting, inventory, payment, security and store-acceptance invariants.
+- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside Melat's accounting, inventory, payment, security and store-acceptance invariants.
 - Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read the authoritative business rules, acceptance plan and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
 - Convert repeated, corrected workflows into narrow skills. Keep evaluation fixtures synthetic and use a disposable PostgreSQL test database. Never expose supplier, employee, customer, payment or transaction-level records to external agents.
 - Use isolated branches/worktrees for independent tasks. AI has no authority to post journals, alter stock, settle tenders, approve purchases, issue refunds, run production migrations or deploy.
