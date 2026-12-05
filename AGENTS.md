@@ -104,3 +104,9 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 - Convert repeated, corrected workflows into narrow skills. Keep evaluation fixtures synthetic and use a disposable PostgreSQL test database. Never expose supplier, employee, customer, payment or transaction-level records to external agents.
 - Use isolated branches/worktrees for independent tasks. AI has no authority to post journals, alter stock, settle tenders, approve purchases, issue refunds, run production migrations or deploy.
 - Record decisions, verification evidence, unresolved gaps and next actions in the repository's existing durable project records.
+
+
+## Experimental workflow skill
+- Use .agents/skills/payment-and-inventory-integrity/SKILL.md for payment reconciliation, cash-close and inventory-integrity analysis. This skill is experimental and grants no posting authority.
+- Its synthetic evaluation baseline is in evals/skills/payment-and-inventory-integrity; cases 006–010 are held out and not yet executed.
+- Financial, ledger, inventory, authorization and release rules in AGENTS.md and REVIEW.md take precedence.
