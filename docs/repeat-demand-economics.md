@@ -1,7 +1,7 @@
 # Melat Supermarket — Repeat-Demand & Unit-Economics Measurement Protocol
 
-**Assessment date:** 7 December 2026  
-**Status:** Measurement protocol prepared; store data not accessed; baseline not measured.  
+**Assessment date:** 7 December 2026
+**Status:** Measurement protocol prepared; store data not accessed; baseline not measured.
 **System boundary:** Local-first PostgreSQL on the store PC is authoritative. Vercel is a static preview only; Neon is not the live transaction database.
 
 ## 1. Critical finding: customer repeat purchase is not measurable in V1
