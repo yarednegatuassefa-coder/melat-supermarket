@@ -31,6 +31,11 @@ Vercel hosts a static interface preview only. Its API route deliberately returns
 
 See docs/local-deployment.md before installing the system.
 
+
+## Reporting and growth measurement
+
+- [Repeat-Demand & Unit-Economics Measurement Protocol](docs/repeat-demand-economics.md) — measures recurring SKU demand and product gross contribution using posted financial records; explains why customer-level retention is not measurable in V1.
+
 ## Development status
 
 Features are not considered production-ready until code, automated tests and store acceptance evidence exist. A successful Vercel build is not proof that the store POS is operational.
