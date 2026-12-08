@@ -39,3 +39,13 @@
 - **Changes not made:** No customer table, loyalty programme, tracking, migration, financial posting, purchase order, deployment or store database access.
 - **Verification:** Documentation and source-schema review only; no code changed and runtime tests not applicable.
 - **Next action:** After store owner acceptance, an authorized manager generates a 28-day aggregate SKU report locally and reconciles it to posted journals.
+
+
+## 2026-12-08 — P0-MELAT-SUPERMARKET-MONEY-PARSER
+- **Objective:** Repair the escaped digit/decimal parser in financial intelligence and reject malformed ledger values without changing financial precision.
+- **Branch:** `roadmap/p0-melat-supermarket`
+- **Changed:** Extracted client exact-decimal parsing/formatting into `client/src/domain/money.ts`, added deterministic unit tests, and validate overview monetary fields before rendering so malformed API amounts reach the existing error state rather than appearing as zero.
+- **Exact-money finding:** Existing client/server code already uses `BigInt` at 1/10,000 ETB scale for this feature and server monetary helpers; retained this approach without introducing floating-point arithmetic into totals or formatting.
+- **Verification:** `npm run harness:check` passed; `node --experimental-strip-types --test client/test/money.test.ts` passed (4 tests); `git diff --check` passed.
+- **Not run / blocked:** `npm test` failed because `tsx` is not installed; `npm run build` failed with 302 server TypeScript errors; `npm run build --workspace client` failed because React/Vite/type dependencies are not installed (1,492 TypeScript errors); `npm run architecture:check` reported the TypeScript devDependency is unavailable. `TEST_DATABASE_URL` is absent, so no PostgreSQL integration test ran. No database or external service was accessed.
+- **Risks / gaps:** No rendered React component test; malformed values are covered at the parser/unit level and guarded before rendering. Independent review and store acceptance remain outstanding.
