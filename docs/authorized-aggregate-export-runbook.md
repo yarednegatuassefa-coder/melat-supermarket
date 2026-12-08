@@ -13,7 +13,7 @@ For a report prepared on 8 December 2026, use 10 November–7 December 2026 incl
 2. On the store PC, open the approved PostgreSQL client and connect locally to database `melat`. Never expose port 5432 to the internet or connect the cloud dashboard to the local ledger.
 3. Open `database/reports/weekly_aggregate_sales.sql`, verify the date variables, and execute the complete script in a read-only session.
 4. Save the result sets separately inside the restricted Melat finance workspace. Keep SKU-level output private to Melat.
-5. Produce a portfolio-safe export containing category-level totals only: units sold, active selling days/weeks, net sales excluding tax, WAC COGS, pre-refund gross contribution, posted refunds (store-level), current inventory value and reconciliation exceptions.
+5. Use the category-level roll-up and category inventory query in the SQL report to produce a portfolio-safe export containing category totals only: units sold, active selling days/weeks, net sales excluding tax, WAC COGS, pre-refund gross contribution, posted refunds (store-level), current inventory value and reconciliation exceptions.
 6. Do not export sale numbers, receipt numbers, UUIDs, cashier IDs, supplier names, supplier payment references, bank account details, free text or customer information.
 7. Compare tender method/status totals to independent bank/provider settlement statements. Compare cash-session variances to signed cash close sheets. Confirm journal totals and refund postings with the accountant.
 8. Owner/manager signs the report and records exceptions before sending the category-level aggregate to the portfolio dashboard.
