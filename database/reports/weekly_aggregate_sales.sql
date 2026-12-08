@@ -64,6 +64,43 @@ WHERE s.sold_at >= b.start_at
 GROUP BY p.sku, p.name_en, pc.name
 ORDER BY gross_contribution_before_refunds_etb DESC, p.sku;
 
+-- 1b. Portfolio-safe category roll-up. This is the only product-sales result
+-- intended for transfer to Home, after owner/accountant sign-off.
+WITH bounds AS (
+  SELECT
+    (:'window_start'::date::timestamp AT TIME ZONE 'Africa/Addis_Ababa') AS start_at,
+    (:'window_end_exclusive'::date::timestamp AT TIME ZONE 'Africa/Addis_Ababa') AS end_at
+)
+SELECT
+  COALESCE(pc.name, 'Uncategorised') AS category,
+  SUM(sl.quantity) AS gross_units_sold_before_returns,
+  COUNT(DISTINCT (s.sold_at AT TIME ZONE 'Africa/Addis_Ababa')::date) AS selling_days,
+  COUNT(DISTINCT date_trunc('week', s.sold_at AT TIME ZONE 'Africa/Addis_Ababa')) AS active_weeks,
+  SUM(sl.line_total - sl.tax_amount) AS net_line_sales_ex_tax_before_refunds_etb,
+  SUM(sl.quantity * sl.unit_wac_snapshot) AS wac_cogs_before_refunds_etb,
+  SUM((sl.line_total - sl.tax_amount) - (sl.quantity * sl.unit_wac_snapshot)) AS gross_contribution_before_refunds_etb
+FROM sales s
+JOIN sale_lines sl ON sl.sale_id = s.id
+JOIN products p ON p.id = sl.product_id
+LEFT JOIN product_categories pc ON pc.id = p.category_id
+CROSS JOIN bounds b
+WHERE s.sold_at >= b.start_at
+  AND s.sold_at < b.end_at
+  AND s.status IN ('posted', 'partially_refunded', 'refunded')
+GROUP BY pc.name
+ORDER BY gross_contribution_before_refunds_etb DESC;
+
+-- 1c. Portfolio-safe current inventory value by category.
+SELECT
+  COALESCE(pc.name, 'Uncategorised') AS category,
+  SUM(ib.quantity_on_hand * ib.weighted_average_cost) AS current_stock_value_etb
+FROM inventory_balances ib
+JOIN products p ON p.id = ib.product_id
+LEFT JOIN product_categories pc ON pc.id = p.category_id
+WHERE p.is_active = true
+GROUP BY pc.name
+ORDER BY category;
+
 -- 2. Store-level refunds: do not allocate to SKUs without line-level linkage.
 SELECT
   COUNT(*) FILTER (WHERE status = 'posted') AS posted_refund_count,
