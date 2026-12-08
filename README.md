@@ -34,7 +34,9 @@ See docs/local-deployment.md before installing the system.
 
 ## Reporting and growth measurement
 
-- [Repeat-Demand & Unit-Economics Measurement Protocol](docs/repeat-demand-economics.md) — measures recurring SKU demand and product gross contribution using posted financial records; explains why customer-level retention is not measurable in V1.
+- [Repeat-Demand & Unit-Economics Measurement Protocol](docs/repeat-demand-economics.md)
+- [Authorized local aggregate export runbook](docs/authorized-aggregate-export-runbook.md)
+- [Read-only local aggregate report SQL](database/reports/weekly_aggregate_sales.sql) — measures recurring SKU demand and product gross contribution using posted financial records; explains why customer-level retention is not measurable in V1.
 
 ## Development status
 
