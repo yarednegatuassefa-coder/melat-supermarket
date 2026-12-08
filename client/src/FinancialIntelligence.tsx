@@ -1,32 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { formatMoney as money, fromMinorUnits, toMinorUnits } from "./domain/money";
 
 type Month = { month: string; revenue: string; expenses: string; cost_of_goods_sold: string; net_cash_movement: string; net_profit: string; gross_profit: string };
 type Recurring = { description: string; months_seen: number; average_monthly_amount: string; current_month_amount: string | null; previous_month_amount: string | null; last_recorded_month: string };
 type Overview = { generatedAt: string; currency: string; periodMonths: number; monthly: Month[]; recurringCosts: Recurring[]; supplierExposure: { open_invoices: number; outstanding_etb: string }; insights: { severity: "info" | "warning"; title: string; detail: string }[]; limitations: string[] };
 
-function toMinorUnits(value: string | number | null | undefined): bigint {
-  const normalized = String(value ?? "0").trim();
-  const match = normalized.match(/^(-?)(\\d+)(?:\\.(\\d{1,4}))?$/);
-  if (!match) return 0n;
-  const fraction = match[3] ?? "";
-  const units = BigInt(match[2]) * 10_000n + BigInt(fraction.padEnd(4, "0"));
-  return match[1] === "-" ? -units : units;
-}
-
-function fromMinorUnits(value: bigint): string {
-  const sign = value < 0n ? "-" : "";
-  const absolute = value < 0n ? -value : value;
-  return sign + (absolute / 10_000n).toString() + "." + (absolute % 10_000n).toString().padStart(4, "0");
-}
-
-function money(value: string | number): string {
-  const units = toMinorUnits(value);
-  const sign = units < 0n ? "-" : "";
-  const absolute = units < 0n ? -units : units;
-  const whole = new Intl.NumberFormat("en-ET", { maximumFractionDigits: 0 }).format(absolute / 10_000n);
-  const fraction = (absolute % 10_000n).toString().padStart(4, "0");
-  return `ETB ${sign}${whole}.${fraction}`;
-}
 const monthLabel = (value: string) => new Date(value + "T12:00:00").toLocaleDateString("en", { month: "short", year: "2-digit" });
 
 async function api<T>(path: string): Promise<T> {
@@ -34,6 +12,19 @@ async function api<T>(path: string): Promise<T> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error ?? `Request failed (${response.status})`);
   return body as T;
+}
+
+function validateOverviewMoney(overview: Overview): void {
+  for (const row of overview.monthly) {
+    toMinorUnits(row.revenue);
+    toMinorUnits(row.expenses);
+    toMinorUnits(row.cost_of_goods_sold);
+    toMinorUnits(row.net_cash_movement);
+    toMinorUnits(row.net_profit);
+    toMinorUnits(row.gross_profit);
+  }
+  toMinorUnits(overview.supplierExposure.outstanding_etb);
+  for (const item of overview.recurringCosts) toMinorUnits(item.average_monthly_amount);
 }
 
 export default function FinancialIntelligence() {
@@ -45,7 +36,7 @@ export default function FinancialIntelligence() {
     let active = true;
     setLoading(true); setError("");
     api<Overview>(`/api/finance-intelligence/overview?months=${months}`)
-      .then((result) => { if (active) setData(result); })
+      .then((result) => { validateOverviewMoney(result); if (active) setData(result); })
       .catch((reason) => { if (active) setError(reason instanceof Error ? reason.message : "Unable to load financial intelligence."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
