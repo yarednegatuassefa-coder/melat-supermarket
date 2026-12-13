@@ -150,7 +150,7 @@ export default function App() {
         {tab === "overview" && <>
           <section className="welcome">
             <div className="welcome-copy">
-              <span className="eyebrow light">MELAT · STORE OPERATIONS</span>
+              <span className="eyebrow light">MELAT · STORE OPERATIONS</span><span className="melat-hero-index">OPERATIONS CONTROL / ADDIS ABABA</span>
               <h2>Run the store.<br />Know the numbers.</h2>
               <p>Your operational control centre for inventory, checkout, purchasing and financial oversight.</p>
               <div className="welcome-actions">
