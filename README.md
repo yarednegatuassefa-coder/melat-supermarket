@@ -38,6 +38,10 @@ See docs/local-deployment.md before installing the system.
 - [Authorized local aggregate export runbook](docs/authorized-aggregate-export-runbook.md)
 - [Read-only local aggregate report SQL](database/reports/weekly_aggregate_sales.sql) — measures recurring SKU demand and product gross contribution using posted financial records; explains why customer-level retention is not measurable in V1.
 
+## Retail operating controls
+
+- [Retail Operating Controls design and acceptance specification](docs/retail-operating-controls.md) — competitor pricing, ABC inventory, replenishment, expiry, daily reconciliation, supplier scorecards and anonymous service-quality measures. Design review is required before implementation.
+
 ## Development status
 
 Features are not considered production-ready until code, automated tests and store acceptance evidence exist. A successful Vercel build is not proof that the store POS is operational.
