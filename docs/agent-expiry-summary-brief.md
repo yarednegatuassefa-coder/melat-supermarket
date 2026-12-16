@@ -43,3 +43,11 @@ Remove the expiry tool module, its allowlist entry, tests and documentation. No 
 - Added synthetic tests in `server/src/domain/agent-tools.test.ts`, included by the existing server test glob.
 - No database migration, production database access, store deployment, model/provider, customer/transaction data export or write action.
 - CI verification pending.
+
+
+## Verification report
+- **Latest verified commit:** \`766b6e80b4fea0a1438c5912497dddd03f43315a\`, PR #38.
+- **CI:** all seven check runs passed: Melat CI, Windows package validation, Architecture Quality, Release Controls CI, Review governance, Trusted review policy/diff hygiene and whitespace/conflict checks.
+- **Melat CI:** harness preflight, domain/PostgreSQL integration tests, API/client builds, Windows installer bundle assembly/upload passed.
+- **Not verified:** no physical store inventory, local store machine, production database, stock adjustment, markdown/disposal, purchase or clinical/business owner acceptance.
+- **Release status:** PR only, open and unmerged.
