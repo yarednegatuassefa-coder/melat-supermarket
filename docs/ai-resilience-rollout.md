@@ -21,3 +21,8 @@
 ## Existing resilience to preserve
 
 Keep local-first PostgreSQL authority, atomic sale/inventory operations, WAC/FEFO rules, role permissions, audit trails, backup/restore procedures and store acceptance evidence. No cloud AI dependency may become a second writable ledger.
+
+
+## Read-only inventory tools
+
+The local owner/manager tool gateway exposes two aggregate tools: active/zero-stock counts and expired/next-30-day batch counts/quantities. They are local database reads with fixed SQL; no batch-level, supplier, customer, payment or transaction data is exposed. No external model/provider or autonomous write capability is connected. See \`docs/agent-code-mode.md\`.
