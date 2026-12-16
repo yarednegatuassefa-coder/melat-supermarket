@@ -20,3 +20,14 @@ Use the Home portfolio [Code-Mode Agent Engineering Standard](https://github.com
 
 ## Verification
 Test with disposable PostgreSQL only. Verify exact-money invariants, balanced journals, stock atomicity, idempotency, role denial, bounded report output and offline operation. Store-machine and owner acceptance remain separate from code-mode tests.
+
+
+## Implemented read-only inventory tool slice
+
+The owner/manager-authenticated local tool registry now exposes:
+- \`inventory.stock_summary\` — active-product and zero-stock counts.
+- \`inventory.expiry_summary\` — expired and next-30-day expiry batch counts and quantities.
+
+Both are fixed-query, aggregate-only T0 read tools. The expiry tool includes only active products with positive remaining batch quantity and returns no batch IDs/codes, product IDs, supplier details, acquisition costs, customer data or transaction rows. The tool registry reports that writes are disabled and no external provider is connected.
+
+This is tool infrastructure, not an autonomous agent or model integration. Managers must physically inspect stock and authorize any markdown, disposal, replenishment or inventory adjustment.
