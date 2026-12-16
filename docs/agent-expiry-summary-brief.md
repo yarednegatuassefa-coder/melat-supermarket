@@ -20,7 +20,7 @@ Extend the existing owner/manager-only agent tool allowlist with a read-only agg
 
 ## Constraints
 - Use the existing local PostgreSQL pool, fixed parameter-free SQL and explicit aggregate output.
-- Expired means expiry date earlier than local database CURRENT_DATE; expiring means CURRENT_DATE through the next 29 days.
+- Expired means expiry date earlier than local Addis Ababa local calendar date; expiring means CURRENT_DATE through the next 29 days.
 - Include only active products and positive remaining batch quantities.
 - Do not include money, acquisition cost, margin, WAC, supplier or batch-level details.
 - No writes, external models, provider connections, telemetry, schedules or data exports.
