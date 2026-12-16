@@ -35,3 +35,11 @@ An authorized manager/owner must physically inspect stock and batch records and 
 
 ## Rollback
 Remove the expiry tool module, its allowlist entry, tests and documentation. No persisted state or schema change is introduced.
+
+
+## Implementation report
+- Added `server/src/agent/servers/inventory/expiry-summary.ts`.
+- Extended `server/src/routes/agent-tools.ts` with a second explicit read-only tool and policy metadata.
+- Added synthetic tests in `server/src/domain/agent-tools.test.ts`, included by the existing server test glob.
+- No database migration, production database access, store deployment, model/provider, customer/transaction data export or write action.
+- CI verification pending.
