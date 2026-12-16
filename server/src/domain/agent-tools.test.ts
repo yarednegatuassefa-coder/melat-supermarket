@@ -32,7 +32,7 @@ test("inventory expiry tool returns only bounded aggregate batch counts and quan
     source: "inventory_batches + products",
     note: "Aggregate operational signal only; physically inspect batches and reconcile the stock ledger before any markdown, disposal or adjustment.",
   });
-  assert.match(sql, /Africa\\/Addis_Ababa/);
+  assert.ok(sql.includes("Africa/Addis_Ababa"));
   assert.match(sql, /INTERVAL '30 days'/);
   assert.match(sql, /p\.is_active = true/);
   assert.match(sql, /b\.remaining_quantity > 0/);
