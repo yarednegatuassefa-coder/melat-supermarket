@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "melat-supermarket",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-17",
   "features": [
     {
       "id": "LETTER5-002",
@@ -115,6 +115,31 @@
       "owner_approval_required": true,
       "evidence": [],
       "notes": "Service and close path updated with BigInt decimal units; unit and PostgreSQL regression verification pending."
+    },
+    {
+      "id": "MELAT-AGENT-EXPIRY-001",
+      "title": "Owner/manager-only aggregate inventory expiry tool",
+      "status": "implemented_unverified",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Tool discovery and invocation remain behind authenticated owner/manager middleware",
+        "Expiry summary includes only active products with positive remaining batch quantities",
+        "Expired and next-30-day counts and unit totals use database CURRENT_DATE and fixed 30-day horizon",
+        "No batch, product, supplier, customer, payment or transaction-level records are returned",
+        "Tool is fixed-query, read-only, bounded and has no model/provider or write connection",
+        "Synthetic tests cover populated and empty aggregate results"
+      ],
+      "verification": [
+        "npm run harness:check",
+        "npm test",
+        "npm run build",
+        "npm run architecture:check",
+        "GitHub Actions Melat CI"
+      ],
+      "risk": "medium",
+      "owner_approval_required": false,
+      "evidence": [],
+      "notes": "Adds a second inventory specialist tool alongside the existing stock summary. No production database, model/provider, write action or schema change. CI pending."
     }
   ]
 }
