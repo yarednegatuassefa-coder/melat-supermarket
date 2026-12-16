@@ -58,3 +58,11 @@
 - **Data minimization:** Returns only as-of date, expired/expiring batch counts and aggregate units for a fixed 30-day horizon. No batch IDs/codes, product IDs, supplier details, acquisition costs, customers, payments or transaction rows.
 - **Authority:** Existing owner/manager authentication remains mandatory. No write tool, external provider, model runtime, telemetry, schedule, production database access, migration or deployment was added.
 - **Verification:** Pending hosted Melat CI.
+
+
+## 2026-12-17 — MELAT-AGENT-EXPIRY-001 VERIFIED
+- **Commit:** \`766b6e80b4fea0a1438c5912497dddd03f43315a\`, PR #38.
+- **Verification:** All seven check runs passed. Melat CI passed harness preflight, domain and disposable PostgreSQL integration tests, API/client builds and Windows installer bundle assembly/upload. Windows package validation passed. Architecture Quality, Release Controls CI, Review governance and Trusted review policy/diff hygiene passed.
+- **Tool behavior:** Existing stock summary remains intact; expiry summary uses an explicit \`Africa/Addis_Ababa\` calendar date, fixed 30-day window, active products and positive remaining quantities; output is aggregate-only.
+- **Not verified:** No physical stock count, local store machine, live database, external provider, markdown/disposal, purchase, stock adjustment or owner operational acceptance.
+- **Release status:** PR only, open and unmerged.
