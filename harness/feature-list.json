@@ -119,7 +119,7 @@
     {
       "id": "MELAT-AGENT-EXPIRY-001",
       "title": "Owner/manager-only aggregate inventory expiry tool",
-      "status": "implemented_unverified",
+      "status": "verified",
       "priority": "high",
       "acceptance_criteria": [
         "Tool discovery and invocation remain behind authenticated owner/manager middleware",
@@ -138,8 +138,14 @@
       ],
       "risk": "medium",
       "owner_approval_required": false,
-      "evidence": [],
-      "notes": "Adds a second inventory specialist tool alongside the existing stock summary. No production database, model/provider, write action or schema change. CI pending."
+      "evidence": [
+        "PR #38 commit 766b6e80b4fea0a1438c5912497dddd03f43315a.",
+        "Melat CI passed harness preflight, domain and PostgreSQL integration tests, API/client build and Windows installation bundle assembly/upload.",
+        "Windows package validation passed.",
+        "Architecture Quality, Release Controls CI, Review governance and Trusted review policy/diff hygiene passed.",
+        "Synthetic agent-tool contract tests passed within the repository test suite."
+      ],
+      "notes": "Local-only owner/manager read tool verified in CI. No store database, external provider, production stock action or store-machine acceptance was performed."
     }
   ]
 }
