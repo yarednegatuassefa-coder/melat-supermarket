@@ -5,24 +5,28 @@ export const description = "Return aggregate counts and quantities for expired a
 
 export async function run(pool: Pool) {
   const result = await pool.query(
-    `SELECT
-       CURRENT_DATE::text AS as_of_date,
+    `WITH store_clock AS (
+       SELECT (now() AT TIME ZONE 'Africa/Addis_Ababa')::date AS local_date
+     )
+     SELECT
+       store_clock.local_date::text AS as_of_date,
        COUNT(*) FILTER (
-         WHERE b.expiry_date < CURRENT_DATE
+         WHERE b.expiry_date < store_clock.local_date
        )::int AS expired_batch_count,
        COUNT(*) FILTER (
-         WHERE b.expiry_date >= CURRENT_DATE
-           AND b.expiry_date < CURRENT_DATE + INTERVAL '30 days'
+         WHERE b.expiry_date >= store_clock.local_date
+           AND b.expiry_date < store_clock.local_date + INTERVAL '30 days'
        )::int AS expiring_batch_count,
        COALESCE(SUM(b.remaining_quantity) FILTER (
-         WHERE b.expiry_date < CURRENT_DATE
+         WHERE b.expiry_date < store_clock.local_date
        ), 0)::numeric(18,4)::text AS expired_units,
        COALESCE(SUM(b.remaining_quantity) FILTER (
-         WHERE b.expiry_date >= CURRENT_DATE
-           AND b.expiry_date < CURRENT_DATE + INTERVAL '30 days'
+         WHERE b.expiry_date >= store_clock.local_date
+           AND b.expiry_date < store_clock.local_date + INTERVAL '30 days'
        ), 0)::numeric(18,4)::text AS expiring_units
      FROM inventory_batches b
      JOIN products p ON p.id = b.product_id
+     CROSS JOIN store_clock
      WHERE p.is_active = true
        AND b.remaining_quantity > 0
        AND b.expiry_date IS NOT NULL`
