@@ -16,6 +16,13 @@ CREATE TABLE telebirr_settlement_batches (
   CHECK ((status = 'recorded' AND bank_statement_line_id IS NULL) OR (status = 'matched' AND bank_statement_line_id IS NOT NULL))
 );
 
+CREATE TABLE telebirr_settlement_items (
+  settlement_batch_id uuid NOT NULL REFERENCES telebirr_settlement_batches(id),
+  sale_payment_id uuid NOT NULL UNIQUE REFERENCES sale_payments(id),
+  allocated_amount numeric(18,4) NOT NULL CHECK (allocated_amount > 0),
+  PRIMARY KEY (settlement_batch_id, sale_payment_id)
+);
+
 CREATE INDEX telebirr_settlement_date_idx
   ON telebirr_settlement_batches(settlement_date, provider_reference);
 
