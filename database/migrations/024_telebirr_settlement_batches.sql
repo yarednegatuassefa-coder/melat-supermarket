@@ -26,6 +26,10 @@ CREATE TABLE telebirr_settlement_items (
 CREATE INDEX telebirr_settlement_date_idx
   ON telebirr_settlement_batches(settlement_date, provider_reference);
 
+INSERT INTO chart_of_accounts(account_code,name_en,name_am,account_type)
+VALUES('6010','Payment processing fees','የክፍያ ማስኬጃ ክፍያዎች','expense')
+ON CONFLICT(account_code) DO NOTHING;
+
 INSERT INTO schema_migrations(version, description)
 VALUES ('024','Add auditable telebirr settlement batches')
 ON CONFLICT(version) DO NOTHING;
