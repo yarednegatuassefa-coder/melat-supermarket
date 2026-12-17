@@ -49,6 +49,12 @@ export function financeRoutes(pool:Pool){
    return next(e);
   }finally{c.release();}
  });
+ r.get("/telebirr-settlements/eligible-payments",allowRoles("owner","manager"),async(_q,res,next)=>{
+  try{
+   const x=await pool.query("SELECT p.id,p.sale_id,p.amount::text FROM sale_payments p WHERE p.method='telebirr' AND p.status='confirmed' AND NOT EXISTS(SELECT 1 FROM telebirr_settlement_items i WHERE i.sale_payment_id=p.id) ORDER BY p.id");
+   return res.json({payments:x.rows});
+  }catch(e){return next(e);}
+ });
  r.get("/telebirr-settlements/unmatched",allowRoles("owner","manager"),async(_q,res,next)=>{
   try{const x=await pool.query("SELECT id,provider_reference,settlement_date,gross_amount,fee_amount,net_amount,destination_account_code,status,recorded_at FROM telebirr_settlement_batches WHERE status='recorded' ORDER BY settlement_date,provider_reference");return res.json({settlements:x.rows});}catch(e){return next(e);}
  });
