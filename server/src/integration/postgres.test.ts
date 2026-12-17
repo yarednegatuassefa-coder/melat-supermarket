@@ -22,8 +22,8 @@ test("PostgreSQL schema migrations and integrity controls", {skip:!url}, async()
     for(const file of files) await pool.query(await readFile(join(root,file),"utf8"));
     const versions=await pool.query("SELECT version FROM schema_migrations ORDER BY version");
     assert.deepEqual(versions.rows.map(r=>r.version),files.map(f=>f.slice(0,3)));
-    const required=await pool.query("SELECT to_regclass('public.app_sessions') sessions,to_regclass('public.refund_lines') refund_lines,to_regclass('public.bank_reconciliations') bank_reconciliations");
-    assert.ok(required.rows[0].sessions);assert.ok(required.rows[0].refund_lines);assert.ok(required.rows[0].bank_reconciliations);
+    const required=await pool.query("SELECT to_regclass('public.app_sessions') sessions,to_regclass('public.refund_lines') refund_lines,to_regclass('public.bank_reconciliations') bank_reconciliations,to_regclass('public.telebirr_settlement_batches') telebirr_settlement_batches,to_regclass('public.telebirr_settlement_items') telebirr_settlement_items");
+    assert.ok(required.rows[0].sessions);assert.ok(required.rows[0].refund_lines);assert.ok(required.rows[0].bank_reconciliations);assert.ok(required.rows[0].telebirr_settlement_batches);assert.ok(required.rows[0].telebirr_settlement_items);
     const accounts=await pool.query("SELECT count(*)::int count FROM chart_of_accounts");
     assert.ok(accounts.rows[0].count>=16);
     const grni=await pool.query("SELECT id FROM chart_of_accounts WHERE account_code='2010'");
