@@ -5,6 +5,7 @@ import { requireAuth, allowRoles } from "../security/sessions.js";
 import { reverseInventoryMovements, reverseJournal } from "../services/reversals.js";
 import { assertCashAvailable } from "../services/cash-drawer.js";
 import { calculateTelebirrSettlement } from "../domain/telebirr-settlement.js";
+import { sumAmounts } from "../domain/money.js";
 
 async function acct(c:PoolClient,code:string){const r=await c.query("SELECT id FROM chart_of_accounts WHERE account_code=$1 AND is_active=true",[code]);if(!r.rowCount)throw new Error(`Missing account ${code}`);return r.rows[0].id;}
 async function journal(c:PoolClient,actor:string,number:string,date:string,description:string,sourceType:string,sourceId:string,lines:{code:string;debit:number;credit:number}[]){
@@ -33,7 +34,7 @@ export function financeRoutes(pool:Pool){
    await c.query("BEGIN");
    const payments=await c.query("SELECT id,amount::text FROM sale_payments WHERE id=ANY($1::uuid[]) AND method='telebirr' AND status='confirmed' FOR UPDATE",[p.data.paymentIds]);
    if(payments.rowCount!==p.data.paymentIds.length)throw new Error("Every selected POS payment must exist, be confirmed and use telebirr; payments already allocated to another settlement cannot be reused.");
-   const gross=payments.rows.reduce((total,row)=>total+Number(row.amount),0).toFixed(4);
+   const gross=sumAmounts(payments.rows.map(row=>row.amount));
    const amounts=calculateTelebirrSettlement(gross,p.data.feeAmount);
    const x=await c.query("INSERT INTO telebirr_settlement_batches(provider_reference,settlement_date,gross_amount,fee_amount,net_amount,recorded_by) VALUES($1,$2,$3,$4,$5,$6) RETURNING *",[p.data.providerReference,p.data.settlementDate,amounts.grossAmount,amounts.feeAmount,amounts.netAmount,q.user!.id]);
    for(const payment of payments.rows)await c.query("INSERT INTO telebirr_settlement_items(settlement_batch_id,sale_payment_id,allocated_amount) VALUES($1,$2,$3)",[x.rows[0].id,payment.id,payment.amount]);
