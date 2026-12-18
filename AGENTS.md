@@ -55,6 +55,9 @@ From repository root:
 
 If a command cannot run in the current environment, state that plainly. Never substitute an assumed pass.
 
+## Portfolio Tech Credit
+Apply the portfolio [Tech Credit Standard](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/tech-credit.md) and maintain this project's [Tech Credit register](docs/tech-credit-register.md) for material deferrals. Never defer money/stock correctness, payment settlement, journal balance, inventory traceability, security, backups/recovery or essential operational records. Keep V1 scope disciplined; defer speculative analytics and enterprise complexity only with a documented cost-of-waiting assessment, owner, fallback and reassessment trigger.
+
 ## Shared skills and portfolio standards
 Home is the portfolio coordination repository, not a source-code monorepo. Its shared skills and standards are available at:
 - [Home repository guide](https://github.com/yarednegatuassefa-coder/home/blob/main/README.md)
