@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
+      - run: npm install
       - name: Block high and critical dependency advisories
         run: npm audit --audit-level=high
       - name: Harness preflight
