@@ -1,0 +1,81 @@
+name: Regenerate and audit Melat workspace lockfile
+
+on:
+  push:
+    branches:
+      - security/melat-dependency-lock
+  pull_request:
+    branches:
+      - security/melat-login-throttle
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate-and-verify:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: melat_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d melat_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/melat_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve workspace dependency graph without lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install from regenerated workspace lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Harness preflight
+        run: npm run harness:check
+      - name: Domain and PostgreSQL integration tests
+        run: npm test
+      - name: Architecture checks
+        run: npm run architecture:check
+      - name: Build API and client
+        run: npm run build
+      - name: Capture dependency vulnerability report
+        if: always()
+        run: |
+          mkdir -p build
+          npm audit --json > build/npm-audit.json || true
+      - name: Upload dependency vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: melat-workspace-npm-audit
+          path: build/npm-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Block high and critical dependency advisories
+        run: npm audit --audit-level=high
+      - name: Commit verified workspace lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "No lockfile changes."
+          else
+            git commit -m "chore(security): add audited workspace lockfile"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
