@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Pool } from "pg";
 import { hashPassword, verifyPassword } from "../security/passwords.js";
 import { createSession, destroySession, requireAuth, allowRoles } from "../security/sessions.js";
+import { checkLoginRateLimit } from "../security/login-rate-limit.js";
 
 const loginSchema = z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(200) });
 const createUserSchema = z.object({
@@ -19,6 +20,11 @@ export function authRoutes(pool: Pool) {
     try {
       const parsed = loginSchema.safeParse(req.body);
       if (!parsed.success) return res.status(400).json({ error: "Enter a valid username and password." });
+      const rateLimit = checkLoginRateLimit(req.ip || req.socket.remoteAddress || "unknown");
+      if (!rateLimit.allowed) {
+        res.setHeader("Retry-After", String(rateLimit.retryAfterSeconds));
+        return res.status(429).json({ error: "Too many sign-in attempts. Wait before trying again." });
+      }
       const username = parsed.data.username.toLowerCase();
       const result = await pool.query(
         "SELECT id, username, full_name, password_hash, role, is_active, must_change_password, locked_until FROM app_users WHERE lower(username) = $1",

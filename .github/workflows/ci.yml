@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Block high and critical dependency advisories
+        run: npm audit --audit-level=high
       - name: Harness preflight
         run: npm run harness:check
       - name: Run domain and PostgreSQL integration tests
