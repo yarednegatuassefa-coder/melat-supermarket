@@ -23,7 +23,22 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Capture dependency vulnerability report
+        if: always()
+        run: |
+          mkdir -p build
+          npm audit --json > build/npm-audit.json || true
+      - name: Upload dependency vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: melat-npm-audit
+          path: build/npm-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Block high and critical dependency advisories
+        run: npm audit --audit-level=high
       - name: Domain and database tests
         run: npm test
       - name: Architecture checks
