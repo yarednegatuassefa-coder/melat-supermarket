@@ -113,3 +113,7 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 - Use .agents/skills/payment-and-inventory-integrity/SKILL.md for payment reconciliation, cash-close and inventory-integrity analysis. This skill is experimental and grants no posting authority.
 - Its synthetic evaluation baseline is in evals/skills/payment-and-inventory-integrity; cases 006–010 are held out and not yet executed.
 - Financial, ledger, inventory, authorization and release rules in AGENTS.md and REVIEW.md take precedence.
+
+
+## Portfolio constraint-driven operating model
+Follow the shared [Portfolio Constraint-Driven Operating Model](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/constraint-driven-operating-model.md). Apply constraint-driven prioritization across stock accuracy, cash reconciliation, replenishment, and working capital. Preserve ETB precision, ledger balance, WAC/FEFO, payment settlement, idempotency, and human posting authority. Before substantial work, state the outcome, evidenced constraint, exploration/exploitation mode, smallest next action, success criteria, and required approvals. Record evidence and unresolved risks in this repository's existing durable project records. This standard supplements and never overrides the safeguards above.
