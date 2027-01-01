@@ -395,3 +395,8 @@ td,th{font-variant-numeric:tabular-nums}
 .login-panel .eyebrow{color:#52665a}
 .login-copy{color:#52665a}
 .login-foot{color:#596c60}
+
+
+/* Ensure the sign-in form controls meet the 44px touch target minimum. */
+.login-panel .form-stack input,
+.login-panel .form-stack button { min-height: 44px; }
