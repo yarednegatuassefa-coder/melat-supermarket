@@ -376,3 +376,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1150px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sidebar{width:190px}.main{margin-left:190px}.dashboard-lower{grid-template-columns:1fr}}
 @media(max-width:620px){.sidebar{width:auto;padding:14px 18px}.main{margin:0;padding:20px 15px}.topbar h1{font-size:27px}.welcome{min-height:0;padding:28px 22px}.welcome-seal{display:none}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:1fr}.module-card{min-height:140px}.dashboard-lower{gap:12px}.content-card{padding:16px}}
+
+
+/* Melat POS refinement: cashier speed, scanability and accessible operations. */
+.stat-card,.module-card,.content-card,.product-form,.staff-form,.staff-note{transition:border-color .16s ease,box-shadow .16s ease}
+.stat-card:hover,.module-card:hover,.content-card:focus-within,.product-form:focus-within{border-color:#b6cbbb;box-shadow:0 10px 28px rgba(25,53,41,.07)}
+.module-card:focus-visible,.nav-item:focus-visible,.quiet-button:focus-visible,.logout-button:focus-visible,.form-stack button:focus-visible,.product-form>button:focus-visible{outline:3px solid #c5a66b;outline-offset:3px}
+.table-wrap{overscroll-behavior-x:contain;scrollbar-gutter:stable}
+table thead th{position:sticky;top:0;z-index:1}
+table tbody tr:hover{background:#f7faf6}
+td,th{font-variant-numeric:tabular-nums}
+.form-stack input:focus-visible,.form-stack select:focus-visible,.product-form-grid input:focus-visible{outline:2px solid #709681;outline-offset:2px;border-color:#709681}
+.notice{align-items:flex-start;gap:12px;line-height:1.6}
+@media(max-width:620px){.topbar{gap:12px;flex-wrap:wrap}.topbar .status{white-space:nowrap}.stat-card{min-height:112px}.table-wrap{max-width:calc(100vw - 30px)}.product-form-grid{grid-template-columns:1fr}.form-stack button,.quiet-button,.product-form>button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.stat-card,.module-card,.content-card,.product-form,.staff-form,.staff-note{transition:none}.module-card:hover{transform:none}}
