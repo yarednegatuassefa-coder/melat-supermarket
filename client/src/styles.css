@@ -390,3 +390,8 @@ td,th{font-variant-numeric:tabular-nums}
 .notice{align-items:flex-start;gap:12px;line-height:1.6}
 @media(max-width:620px){.topbar{gap:12px;flex-wrap:wrap}.topbar .status{white-space:nowrap}.stat-card{min-height:112px}.table-wrap{max-width:calc(100vw - 30px)}.product-form-grid{grid-template-columns:1fr}.form-stack button,.quiet-button,.product-form>button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.stat-card,.module-card,.content-card,.product-form,.staff-form,.staff-note{transition:none}.module-card:hover{transform:none}}
+
+/* Keep small sign-in copy legible against the white login panel. */
+.login-panel .eyebrow{color:#52665a}
+.login-copy{color:#52665a}
+.login-foot{color:#596c60}
