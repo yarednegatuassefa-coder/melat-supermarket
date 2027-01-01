@@ -22,3 +22,9 @@ An operational interface optimized for cashier throughput and inventory accuracy
 
 ## Evaluation
 Measure median checkout time, line-item correction rate, stock-adjustment errors, reconciliation exceptions, keyboard/scanner completion and offline recovery. Use synthetic transactions and fixtures only. Design changes cannot bypass financial, inventory, payment, audit or human-approval controls.
+
+## Tool selection
+- Use **UI UX Pro Max** for targeted POS/inventory workflow pattern research and **Impeccable** for audit/critique.
+- Use **Dimensional Drawing** to specify complex reusable components (scanner-first item entry, stock adjustment, dense table, approval dialog).
+- Use **Emil Kowalski** only for subtle interaction feedback outside cashier-critical paths.
+- Do not add GSAP or ornamental motion to checkout, payment, stock adjustment or reconciliation.
