@@ -25,7 +25,7 @@ jobs:
           GROWTH_INDEX_POLICY: 'noindex'
           GROWTH_FORBIDDEN_SITEMAP_TERMS: 'admin,account,pos,inventory,supplier,api,private,preview,staging'
         run: node scripts/portfolio-growth-audit.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: portfolio-growth-audit
