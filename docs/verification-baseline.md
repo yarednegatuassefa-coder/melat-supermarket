@@ -1,7 +1,7 @@
 # Melat Supermarket Verification Baseline
 
-**Baseline date:** 2027-01-01  
-**Status:** Initial documentation baseline; timings and current pass rates are not measured.  
+**Baseline date:** 2027-01-01
+**Status:** Initial documentation baseline; timings and current pass rates are not measured.
 **Authority:** Melat AGENTS.md, V1 business rules, PostgreSQL schema/migrations and store acceptance plan are controlling.
 
 Shared method: [Portfolio Agent Verification Loop](https://github.com/yarednegatuassefa-coder/home/blob/agent-verification-loop-2027/standards/agent-verification-loop.md), proposed in Home PR #73 and not yet merged.
